@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Оформлення замовлення — FoodBuy</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-container {
+      max-width: 420px;
+      margin: 80px auto;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .checkout-container h2 {
+      margin: 0;
+      text-align: center;
+    }
+    .checkout-container label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .checkout-container input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 4px;
+    }
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .thankyou {
+      text-align: center;
+      color: var(--accent);
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="checkout-container">
+      <h2>Оформлення замовлення</h2>
+
+      <div>
+        <label for="room">Введіть номер кімнати:</label>
+        <input type="text" id="room" placeholder="Наприклад: 305">
+      </div>
+
+      <div>
+        <label>Оберіть спосіб оплати:</label>
+        <div class="payment-options">
+          <label><input type="radio" name="payment" value="tatra"> Татра</label>
+          <label><input type="radio" name="payment" value="pumb"> ПУМБ</label>
+          <label><input type="radio" name="payment" value="cash"> Готівка</label>
+        </div>
+      </div>
+
+      <button class="btn" id="pay-btn">Я оплатив</button>
+      <div class="thankyou" id="thankyou">Дякуємо за замовлення! 🧡</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('pay-btn').addEventListener('click', () => {
+      const room = document.getElementById('room').value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked');
+
+      if (!room) {
+        alert('Введіть номер кімнати');
+        return;
+      }
+      if (!payment) {
+        alert('Оберіть спосіб оплати');
+        return;
+      }
+
+      document.getElementById('pay-btn').style.display = 'none';
+      document.getElementById('thankyou').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
